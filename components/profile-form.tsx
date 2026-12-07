@@ -47,10 +47,10 @@ export function ProfileForm({ profile, email }: { profile: Profile; email: strin
     <div className="space-y-5">
       {banner && (
         <div
-          className={`rounded-lg border px-3 py-2 text-sm ${
+          className={`rounded-xl border px-3 py-2 text-sm ${
             banner.tone === 'ok'
-              ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-              : 'border-red-200 bg-red-50 text-red-700'
+              ? 'border-[#C9DED6] bg-[#E3EFEA] text-[#275245]'
+              : 'border-[#F0C6D0] bg-[#FCEBEF] text-[#9E475D]'
           }`}
         >
           {banner.text}
@@ -65,13 +65,13 @@ export function ProfileForm({ profile, email }: { profile: Profile; email: strin
             <label className="label">Nama Lengkap</label>
             <input className="input" {...register('full_name')} />
             {errors.full_name && (
-              <p className="mt-1 text-xs text-red-600">{errors.full_name.message}</p>
+              <p className="mt-1 text-xs text-[#B8506A]">{errors.full_name.message}</p>
             )}
           </div>
 
           <div>
             <label className="label">Email</label>
-            <input className="input bg-slate-50" value={email} disabled readOnly />
+            <input className="input bg-[#F7F9F8]" value={email} disabled readOnly />
           </div>
 
           <div>
@@ -83,7 +83,7 @@ export function ProfileForm({ profile, email }: { profile: Profile; email: strin
               <option value="6">6× pemasukan bulanan (disarankan)</option>
             </select>
             {errors.emergency_months && (
-              <p className="mt-1 text-xs text-red-600">{errors.emergency_months.message}</p>
+              <p className="mt-1 text-xs text-[#B8506A]">{errors.emergency_months.message}</p>
             )}
             <p className="mt-1 text-xs text-slate-500">
               Target dana darurat Anda = pengali × rata-rata pemasukan 3 bulan terakhir.
@@ -95,7 +95,7 @@ export function ProfileForm({ profile, email }: { profile: Profile; email: strin
             <button
               type="submit"
               disabled={busy}
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+              className="rounded-xl bg-[#3D7A68] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2F6152] disabled:opacity-60"
             >
               {busy ? 'Menyimpan…' : 'Simpan Perubahan'}
             </button>
@@ -106,12 +106,12 @@ export function ProfileForm({ profile, email }: { profile: Profile; email: strin
       <div className="card flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="text-sm font-semibold text-slate-900">Sesi</h3>
-          <p className="text-sm text-slate-500">Keluar dari KeuanganKu di perangkat ini.</p>
+          <p className="text-sm text-slate-500">Keluar dari Spendly di perangkat ini.</p>
         </div>
         <button
           onClick={onLogout}
           disabled={loggingOut}
-          className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"
+          className="rounded-xl bg-[#B8506A] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#9E475D] disabled:opacity-60"
         >
           {loggingOut ? 'Keluar…' : 'Keluar (Logout)'}
         </button>

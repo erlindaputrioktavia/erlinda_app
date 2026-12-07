@@ -90,7 +90,7 @@ export function TransactionForm({ type, sources, categories, initial, onDone, on
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       {error && (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+        <div className="rounded-xl border border-[#F0C6D0] bg-[#FCEBEF] px-3 py-2 text-sm text-[#9E475D]">
           {error}
         </div>
       )}
@@ -109,7 +109,7 @@ export function TransactionForm({ type, sources, categories, initial, onDone, on
             ))}
           </select>
           {errors.source_id && (
-            <p className="mt-1 text-xs text-red-600">{errors.source_id.message}</p>
+            <p className="mt-1 text-xs text-[#B8506A]">{errors.source_id.message}</p>
           )}
         </div>
 
@@ -123,7 +123,7 @@ export function TransactionForm({ type, sources, categories, initial, onDone, on
             ))}
           </select>
           {errors.category_id && (
-            <p className="mt-1 text-xs text-red-600">{errors.category_id.message}</p>
+            <p className="mt-1 text-xs text-[#B8506A]">{errors.category_id.message}</p>
           )}
         </div>
 
@@ -131,7 +131,7 @@ export function TransactionForm({ type, sources, categories, initial, onDone, on
           <label className="label">Nominal (Rp)</label>
           <MoneyInput className="input" {...register('amount')} />
           {errors.amount && (
-            <p className="mt-1 text-xs text-red-600">{errors.amount.message}</p>
+            <p className="mt-1 text-xs text-[#B8506A]">{errors.amount.message}</p>
           )}
         </div>
 
@@ -142,7 +142,7 @@ export function TransactionForm({ type, sources, categories, initial, onDone, on
             <p className="mt-1 text-xs text-slate-500">Tampil: {preview} WIB</p>
           )}
           {errors.transaction_at && (
-            <p className="mt-1 text-xs text-red-600">{errors.transaction_at.message}</p>
+            <p className="mt-1 text-xs text-[#B8506A]">{errors.transaction_at.message}</p>
           )}
         </div>
       </div>
@@ -155,7 +155,7 @@ export function TransactionForm({ type, sources, categories, initial, onDone, on
           placeholder={isIncome ? 'mis. uang saku mingguan' : 'mis. makan siang'}
           {...register('note')}
         />
-        {errors.note && <p className="mt-1 text-xs text-red-600">{errors.note.message}</p>}
+        {errors.note && <p className="mt-1 text-xs text-[#B8506A]">{errors.note.message}</p>}
       </div>
 
       <div className="flex justify-end gap-2">
@@ -163,7 +163,7 @@ export function TransactionForm({ type, sources, categories, initial, onDone, on
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            className="rounded-xl border border-[#E4EBE7] bg-[#FFFFFF] px-4 py-2 text-sm font-semibold text-[#2F6152] transition hover:bg-[#F1F5F3]"
           >
             Batal
           </button>
@@ -171,7 +171,7 @@ export function TransactionForm({ type, sources, categories, initial, onDone, on
         <button
           type="submit"
           disabled={busy}
-          className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+          className="rounded-xl bg-[#3D7A68] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2F6152] disabled:opacity-60"
         >
           {busy ? 'Menyimpan…' : initial ? 'Simpan Perubahan' : isIncome ? 'Tambah Pemasukan' : 'Tambah Pengeluaran'}
         </button>

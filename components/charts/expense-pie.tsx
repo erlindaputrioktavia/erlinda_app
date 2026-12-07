@@ -5,16 +5,16 @@ import { formatRupiah, toNum } from '@/lib/format';
 import type { ExpenseDistributionRow } from '@/lib/types';
 
 const COLORS = [
-  '#6366f1',
-  '#f97316',
-  '#10b981',
-  '#f59e0b',
-  '#ef4444',
-  '#8b5cf6',
-  '#0ea5e9',
-  '#84cc16',
-  '#ec4899',
-  '#64748b',
+  '#3D7A68',
+  '#E598AB',
+  '#529480',
+  '#B8506A',
+  '#7FB3A3',
+  '#F0B6C5',
+  '#2F6152',
+  '#9E475D',
+  '#A8CBBF',
+  '#8FA39C',
 ];
 
 interface PieLabelProps {
@@ -67,7 +67,7 @@ export function ExpensePieChart({ data }: { data: ExpenseDistributionRow[] }) {
 
   if (rows.length === 0) {
     return (
-      <p className="rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 py-10 text-center text-sm text-slate-500">
+      <p className="rounded-2xl border border-dashed border-[#D4DFD9] bg-[#F7F9F8] px-4 py-10 text-center text-sm text-[#64746E]">
         Belum ada pengeluaran pada bulan ini.
       </p>
     );
@@ -92,7 +92,7 @@ export function ExpensePieChart({ data }: { data: ExpenseDistributionRow[] }) {
                 <Cell
                   key={r.category}
                   fill={COLORS[i % COLORS.length]}
-                  stroke={i === 0 ? '#0f172a' : '#ffffff'}
+                  stroke={i === 0 ? '#2F6152' : '#ffffff'}
                   strokeWidth={i === 0 ? 2 : 1}
                 />
               ))}
@@ -115,7 +115,7 @@ export function ExpensePieChart({ data }: { data: ExpenseDistributionRow[] }) {
       <div className="mt-3 overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-slate-200 text-left text-xs text-slate-500">
+            <tr className="border-b border-[#E4EBE7] text-left text-xs text-[#64746E]">
               <th className="py-1.5 pr-3 font-medium">Kategori</th>
               <th className="py-1.5 pr-3 text-right font-medium">Nominal</th>
               <th className="py-1.5 text-right font-medium">Persentase</th>
@@ -125,14 +125,14 @@ export function ExpensePieChart({ data }: { data: ExpenseDistributionRow[] }) {
             {rows.map((r) => (
               <tr
                 key={r.category}
-                className={`border-b border-slate-100 ${
+                className={`border-b border-[#E4EBE7]/60 ${
                   r.category === topCategory ? 'font-semibold text-slate-900' : 'text-slate-700'
                 }`}
               >
                 <td className="py-1.5 pr-3">
                   {r.category}
                   {r.category === topCategory && (
-                    <span className="ml-1.5 rounded-full bg-indigo-100 px-1.5 py-0.5 text-[10px] font-medium text-indigo-700">
+                    <span className="ml-1.5 rounded-full bg-[#FCEBEF] px-1.5 py-0.5 text-[10px] font-medium text-[#9E475D]">
                       terbesar
                     </span>
                   )}

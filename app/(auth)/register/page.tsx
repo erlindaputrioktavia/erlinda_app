@@ -52,12 +52,12 @@ export default function RegisterPage() {
       <h2 className="mb-4 text-lg font-semibold text-slate-900">Daftar</h2>
 
       {serverError && (
-        <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+        <div className="mb-4 rounded-xl border border-[#F0C6D0] bg-[#FCEBEF] px-3 py-2 text-sm text-[#9E475D]">
           {serverError}
         </div>
       )}
       {notice && (
-        <div className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+        <div className="mb-4 rounded-xl border border-[#C9DED6] bg-[#E3EFEA] px-3 py-2 text-sm text-[#275245]">
           {notice}
         </div>
       )}
@@ -76,7 +76,7 @@ export default function RegisterPage() {
             {...register('full_name')}
           />
           {errors.full_name && (
-            <p className="mt-1 text-xs text-red-600">{errors.full_name.message}</p>
+            <p className="mt-1 text-xs text-[#B8506A]">{errors.full_name.message}</p>
           )}
         </div>
 
@@ -93,7 +93,7 @@ export default function RegisterPage() {
             {...register('email')}
           />
           {errors.email && (
-            <p className="mt-1 text-xs text-red-600">{errors.email.message}</p>
+            <p className="mt-1 text-xs text-[#B8506A]">{errors.email.message}</p>
           )}
         </div>
 
@@ -110,7 +110,7 @@ export default function RegisterPage() {
             {...register('password')}
           />
           {errors.password && (
-            <p className="mt-1 text-xs text-red-600">{errors.password.message}</p>
+            <p className="mt-1 text-xs text-[#B8506A]">{errors.password.message}</p>
           )}
         </div>
 
@@ -127,22 +127,22 @@ export default function RegisterPage() {
             {...register('confirm')}
           />
           {errors.confirm && (
-            <p className="mt-1 text-xs text-red-600">{errors.confirm.message}</p>
+            <p className="mt-1 text-xs text-[#B8506A]">{errors.confirm.message}</p>
           )}
         </div>
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+          className="w-full rounded-xl bg-[#3D7A68] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2F6152] disabled:opacity-60"
         >
           {loading ? 'Memproses…' : 'Daftar'}
         </button>
       </form>
 
-      <p className="mt-4 text-center text-sm text-slate-600">
+      <p className="mt-4 text-center text-sm text-[#64746E]">
         Sudah punya akun?{' '}
-        <Link href="/login" className="font-medium text-indigo-600 hover:underline">
+        <Link href="/login" className="font-medium text-[#3D7A68] hover:text-[#2F6152] hover:underline">
           Masuk
         </Link>
       </p>

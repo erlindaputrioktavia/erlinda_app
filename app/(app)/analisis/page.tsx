@@ -26,17 +26,17 @@ function Stepper({ stage }: { stage: string }) {
             <span
               className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold ${
                 active
-                  ? 'bg-indigo-600 text-white'
+                  ? 'bg-[#3D7A68] text-white'
                   : done
-                    ? 'bg-emerald-500 text-white'
-                    : 'bg-slate-200 text-slate-500'
+                    ? 'bg-[#529480] text-white'
+                    : 'bg-[#E4EBE7] text-[#64746E]'
               }`}
             >
               {done ? '✓' : i + 1}
             </span>
             <span
               className={`text-sm font-medium ${
-                active ? 'text-indigo-700' : done ? 'text-emerald-600' : 'text-slate-500'
+                active ? 'text-[#2F6152]' : done ? 'text-[#3D7A68]' : 'text-[#64746E]'
               }`}
             >
               {s.label}
@@ -156,7 +156,7 @@ export default async function AnalysisPage({
           </div>
         </div>
 
-        <div className="mt-4 h-3 w-full overflow-hidden rounded-full bg-slate-100">
+        <div className="mt-4 h-3 w-full overflow-hidden rounded-full bg-[#F1F5F3]">
           <div
             className={`h-full rounded-full ${label.bg}`}
             style={{ width: `${Math.min(100, Math.max(0, score))}%` }}
@@ -164,48 +164,48 @@ export default async function AnalysisPage({
         </div>
 
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          <div className="rounded-lg bg-slate-50 p-3">
-            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+          <div className="rounded-xl bg-[#F7F9F8] p-3">
+            <p className="text-xs font-medium uppercase tracking-wide text-[#64746E]">
               50 poin • Dana Darurat
             </p>
             <p className="mt-1 text-sm font-semibold text-slate-800">
               {formatRupiah(toNum(health?.emergency_saved ?? 0))} /{' '}
               {formatRupiah(toNum(health?.emergency_min ?? 0))}
             </p>
-            <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+            <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#FCEBEF]">
               <div
-                className="h-full rounded-full bg-emerald-500"
+                className="h-full rounded-full bg-[#E598AB]"
                 style={{ width: `${Math.round(emProgress * 100)}%` }}
               />
             </div>
           </div>
 
-          <div className="rounded-lg bg-slate-50 p-3">
-            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+          <div className="rounded-xl bg-[#F7F9F8] p-3">
+            <p className="text-xs font-medium uppercase tracking-wide text-[#64746E]">
               30 poin • Tabungan
             </p>
             <p className="mt-1 text-sm font-semibold text-slate-800">
               {formatRupiah(toNum(health?.savings_saved ?? 0))} /{' '}
               {formatRupiah(toNum(health?.savings_target ?? 0))}
             </p>
-            <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+            <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#E3EFEA]">
               <div
-                className="h-full rounded-full bg-indigo-500"
+                className="h-full rounded-full bg-[#3D7A68]"
                 style={{ width: `${Math.round(svProgress * 100)}%` }}
               />
             </div>
           </div>
 
-          <div className="rounded-lg bg-slate-50 p-3">
-            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+          <div className="rounded-xl bg-[#F7F9F8] p-3">
+            <p className="text-xs font-medium uppercase tracking-wide text-[#64746E]">
               20 poin • Rasio Bulan Ini
             </p>
             <p className="mt-1 text-sm font-semibold text-slate-800">
               Sisa {Math.round(ratio * 100)}% dari pemasukan
             </p>
-            <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+            <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#E3EFEA]">
               <div
-                className="h-full rounded-full bg-amber-500"
+                className="h-full rounded-full bg-[#529480]"
                 style={{ width: `${Math.round(ratio * 100)}%` }}
               />
             </div>

@@ -75,7 +75,7 @@ export async function TransactionPage({ type, searchParams }: Props) {
         <p className="text-sm text-slate-500">
           Total pada filter ini:{' '}
           <span
-            className={`font-semibold ${isIncome ? 'text-emerald-600' : 'text-red-600'}`}
+            className={`font-semibold ${isIncome ? 'text-[#3D7A68]' : 'text-[#B8506A]'}`}
           >
             {formatRupiah(total)}
           </span>

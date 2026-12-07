@@ -39,9 +39,9 @@ export interface GoalRow extends SavingsGoal {
 }
 
 const TYPE_TONE: Record<string, string> = {
-  dana_darurat: 'bg-emerald-100 text-emerald-700',
-  tabungan: 'bg-indigo-100 text-indigo-700',
-  lainnya: 'bg-slate-100 text-slate-700',
+  dana_darurat: 'bg-[#FCEBEF] text-[#9E475D]',
+  tabungan: 'bg-[#E3EFEA] text-[#275245]',
+  lainnya: 'bg-[#F1F5F3] text-[#64746E]',
 };
 
 function GoalForm({
@@ -88,7 +88,7 @@ function GoalForm({
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       {error && (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+        <div className="rounded-xl border border-[#F0C6D0] bg-[#FCEBEF] px-3 py-2 text-sm text-[#9E475D]">
           {error}
         </div>
       )}
@@ -96,7 +96,7 @@ function GoalForm({
       <div>
         <label className="label">Nama Target</label>
         <input className="input" placeholder="mis. Dana Darurat" {...register('name')} />
-        {errors.name && <p className="mt-1 text-xs text-red-600">{errors.name.message}</p>}
+        {errors.name && <p className="mt-1 text-xs text-[#B8506A]">{errors.name.message}</p>}
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -109,14 +109,14 @@ function GoalForm({
               </option>
             ))}
           </select>
-          {errors.type && <p className="mt-1 text-xs text-red-600">{errors.type.message}</p>}
+          {errors.type && <p className="mt-1 text-xs text-[#B8506A]">{errors.type.message}</p>}
         </div>
 
         <div>
           <label className="label">Nominal Target (Rp)</label>
           <MoneyInput className="input" {...register('target_amount')} />
           {errors.target_amount && (
-            <p className="mt-1 text-xs text-red-600">{errors.target_amount.message}</p>
+            <p className="mt-1 text-xs text-[#B8506A]">{errors.target_amount.message}</p>
           )}
         </div>
       </div>
@@ -125,7 +125,7 @@ function GoalForm({
         <label className="label">Tenggat (opsional)</label>
         <input type="date" className="input" {...register('deadline')} />
         {errors.deadline && (
-          <p className="mt-1 text-xs text-red-600">{errors.deadline.message}</p>
+          <p className="mt-1 text-xs text-[#B8506A]">{errors.deadline.message}</p>
         )}
       </div>
 
@@ -133,14 +133,14 @@ function GoalForm({
         <button
           type="button"
           onClick={onCancel}
-          className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+          className="rounded-xl border border-[#E4EBE7] bg-[#FFFFFF] px-4 py-2 text-sm font-semibold text-[#2F6152] transition hover:bg-[#F1F5F3]"
         >
           Batal
         </button>
         <button
           type="submit"
           disabled={busy}
-          className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+          className="rounded-xl bg-[#3D7A68] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2F6152] disabled:opacity-60"
         >
           {busy ? 'Menyimpan…' : 'Simpan'}
         </button>
@@ -209,12 +209,12 @@ function ContributionForm({
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       {error && (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+        <div className="rounded-xl border border-[#F0C6D0] bg-[#FCEBEF] px-3 py-2 text-sm text-[#9E475D]">
           {error}
         </div>
       )}
 
-      <div className="rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-600">
+      <div className="rounded-xl bg-[#F7F9F8] px-3 py-2 text-sm text-slate-600">
         Target: <span className="font-semibold text-slate-800">{goal.name}</span> •
         terkumpul {formatRupiah(toNum(goal.collected))}
       </div>
@@ -223,20 +223,20 @@ function ContributionForm({
         <span className="label">Jenis</span>
         <div className="grid grid-cols-2 gap-2">
           <label
-            className={`cursor-pointer rounded-lg border px-3 py-2 text-center text-sm font-medium ${
+            className={`cursor-pointer rounded-xl border px-3 py-2 text-center text-sm font-medium transition ${
               direction === 'setor'
-                ? 'border-indigo-500 bg-indigo-50 text-indigo-700'
-                : 'border-slate-300 bg-white text-slate-600'
+                ? 'border-[#3D7A68] bg-[#E3EFEA] text-[#275245]'
+                : 'border-[#E4EBE7] bg-[#FFFFFF] text-[#64746E]'
             }`}
           >
             <input type="radio" value="setor" className="sr-only" {...register('direction')} />
             Setor (keluar)
           </label>
           <label
-            className={`cursor-pointer rounded-lg border px-3 py-2 text-center text-sm font-medium ${
+            className={`cursor-pointer rounded-xl border px-3 py-2 text-center text-sm font-medium transition ${
               direction === 'ambil'
-                ? 'border-indigo-500 bg-indigo-50 text-indigo-700'
-                : 'border-slate-300 bg-white text-slate-600'
+                ? 'border-[#E598AB] bg-[#FCEBEF] text-[#9E475D]'
+                : 'border-[#E4EBE7] bg-[#FFFFFF] text-[#64746E]'
             }`}
           >
             <input type="radio" value="ambil" className="sr-only" {...register('direction')} />
@@ -250,7 +250,7 @@ function ContributionForm({
           <label className="label">Nominal (Rp)</label>
           <MoneyInput className="input" {...register('amount')} />
           {errors.amount && (
-            <p className="mt-1 text-xs text-red-600">{errors.amount.message}</p>
+            <p className="mt-1 text-xs text-[#B8506A]">{errors.amount.message}</p>
           )}
         </div>
         <div>
@@ -263,7 +263,7 @@ function ContributionForm({
             ))}
           </select>
           {errors.source_id && (
-            <p className="mt-1 text-xs text-red-600">{errors.source_id.message}</p>
+            <p className="mt-1 text-xs text-[#B8506A]">{errors.source_id.message}</p>
           )}
         </div>
       </div>
@@ -272,7 +272,7 @@ function ContributionForm({
         <label className="label">Tanggal & Jam</label>
         <input type="datetime-local" className="input" {...register('contributed_at')} />
         {errors.contributed_at && (
-          <p className="mt-1 text-xs text-red-600">{errors.contributed_at.message}</p>
+          <p className="mt-1 text-xs text-[#B8506A]">{errors.contributed_at.message}</p>
         )}
       </div>
 
@@ -285,14 +285,14 @@ function ContributionForm({
         <button
           type="button"
           onClick={onCancel}
-          className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+          className="rounded-xl border border-[#E4EBE7] bg-[#FFFFFF] px-4 py-2 text-sm font-semibold text-[#2F6152] transition hover:bg-[#F1F5F3]"
         >
           Batal
         </button>
         <button
           type="submit"
           disabled={busy}
-          className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+          className="rounded-xl bg-[#3D7A68] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2F6152] disabled:opacity-60"
         >
           {busy ? 'Menyimpan…' : 'Simpan'}
         </button>
@@ -353,10 +353,10 @@ export function SavingsManager({
     <div className="space-y-6">
       {banner && (
         <div
-          className={`rounded-lg border px-3 py-2 text-sm ${
+          className={`rounded-xl border px-3 py-2 text-sm ${
             banner.tone === 'ok'
-              ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-              : 'border-red-200 bg-red-50 text-red-700'
+              ? 'border-[#C9DED6] bg-[#E3EFEA] text-[#275245]'
+              : 'border-[#F0C6D0] bg-[#FCEBEF] text-[#9E475D]'
           }`}
         >
           {banner.text}
@@ -368,7 +368,7 @@ export function SavingsManager({
         <div className="flex flex-wrap gap-2">
           <button
             onClick={handleSync}
-            className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            className="rounded-xl border border-[#E4EBE7] bg-[#FFFFFF] px-3.5 py-2 text-sm font-semibold text-[#2F6152] transition hover:bg-[#F1F5F3]"
             title="Hitung ulang nominal target dari rata-rata pemasukan 3 bulan terakhir"
           >
             ↻ Sinkronkan dari pemasukan
@@ -378,7 +378,7 @@ export function SavingsManager({
               setEditingGoal(null);
               setShowGoalForm(true);
             }}
-            className="rounded-lg bg-indigo-600 px-3.5 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+            className="rounded-xl bg-[#3D7A68] px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-[#2F6152]"
           >
             + Target Baru
           </button>
@@ -386,7 +386,7 @@ export function SavingsManager({
       </div>
 
       {goals.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-slate-300 bg-white px-4 py-10 text-center text-sm text-slate-500">
+        <div className="rounded-2xl border border-dashed border-[#D4DFD9] bg-[#FFFFFF] px-4 py-10 text-center text-sm text-[#64746E]">
           Belum ada target tabungan.
         </div>
       ) : (
@@ -414,15 +414,15 @@ export function SavingsManager({
                       </p>
                     )}
                   </div>
-                  <span className="text-xs font-semibold text-indigo-600">
+                  <span className="text-xs font-semibold text-[#B8506A]">
                     {Math.min(100, Math.round(pct))}%
                   </span>
                 </div>
 
-                <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+                <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#FCEBEF]">
                   <div
                     className={`h-full rounded-full ${
-                      pct >= 100 ? 'bg-emerald-500' : 'bg-indigo-500'
+                      pct >= 100 ? 'bg-[#3D7A68]' : 'bg-[#E598AB]'
                     }`}
                     style={{ width: `${Math.min(100, pct)}%` }}
                   />
@@ -435,10 +435,10 @@ export function SavingsManager({
                   / {formatRupiah(toNum(g.target_amount))}
                 </p>
 
-                <div className="mt-3 flex flex-wrap gap-2 border-t border-slate-100 pt-3">
+                <div className="mt-3 flex flex-wrap gap-2 border-t border-[#E4EBE7] pt-3">
                   <button
                     onClick={() => setContribFor(g)}
-                    className="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
+                    className="rounded-xl bg-[#3D7A68] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#2F6152]"
                   >
                     Setor / Ambil
                   </button>
@@ -447,13 +447,13 @@ export function SavingsManager({
                       setEditingGoal(g);
                       setShowGoalForm(true);
                     }}
-                    className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-indigo-600 hover:bg-indigo-50"
+                    className="rounded-xl px-2.5 py-1.5 text-xs font-medium text-[#3D7A68] hover:bg-[#E3EFEA]"
                   >
                     Ubah
                   </button>
                   <button
                     onClick={() => handleDeleteGoal(g)}
-                    className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50"
+                    className="rounded-xl px-2.5 py-1.5 text-xs font-medium text-[#B8506A] hover:bg-[#FCEBEF]"
                   >
                     Hapus
                   </button>
@@ -470,7 +470,7 @@ export function SavingsManager({
         {contributions.length === 0 ? (
           <p className="text-sm text-slate-500">Belum ada setoran.</p>
         ) : (
-          <ul className="divide-y divide-slate-100">
+          <ul className="divide-y divide-[#E4EBE7]">
             {contributions.map((c) => {
               const amount = toNum(c.amount);
               return (
@@ -490,7 +490,7 @@ export function SavingsManager({
                   <div className="flex items-center gap-3">
                     <span
                       className={`text-sm font-semibold tabular-nums ${
-                        amount >= 0 ? 'text-emerald-600' : 'text-red-600'
+                        amount >= 0 ? 'text-[#3D7A68]' : 'text-[#B8506A]'
                       }`}
                     >
                       {amount >= 0 ? '+' : '−'}
@@ -498,7 +498,7 @@ export function SavingsManager({
                     </span>
                     <button
                       onClick={() => handleDeleteContrib(c.id)}
-                      className="text-xs font-medium text-red-600 hover:underline"
+                      className="text-xs font-medium text-[#B8506A] hover:text-[#9E475D] hover:underline"
                     >
                       Hapus
                     </button>

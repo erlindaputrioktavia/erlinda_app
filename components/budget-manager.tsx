@@ -22,16 +22,16 @@ export interface BudgetRow {
 }
 
 const LEVEL_TONE: Record<string, string> = {
-  info: 'bg-sky-100 text-sky-700',
-  warning: 'bg-amber-100 text-amber-800',
-  danger: 'bg-red-100 text-red-700',
+  info: 'bg-[#E3EFEA] text-[#275245]',
+  warning: 'bg-[#FCEBEF] text-[#9E475D]',
+  danger: 'bg-[#F6DCE2] text-[#9E475D]',
 };
 
 function progressColor(pct: number) {
-  if (pct >= 100) return 'bg-red-500';
-  if (pct >= 80) return 'bg-orange-500';
-  if (pct >= 50) return 'bg-amber-500';
-  return 'bg-emerald-500';
+  if (pct >= 100) return 'bg-[#B8506A]';
+  if (pct >= 80) return 'bg-[#E598AB]';
+  if (pct >= 50) return 'bg-[#529480]';
+  return 'bg-[#3D7A68]';
 }
 
 function BudgetForm({
@@ -77,7 +77,7 @@ function BudgetForm({
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       {error && (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+        <div className="rounded-xl border border-[#F0C6D0] bg-[#FCEBEF] px-3 py-2 text-sm text-[#9E475D]">
           {error}
         </div>
       )}
@@ -87,7 +87,7 @@ function BudgetForm({
           <label className="label">Bulan</label>
           <input type="month" className="input" {...register('month')} />
           {errors.month && (
-            <p className="mt-1 text-xs text-red-600">{errors.month.message}</p>
+            <p className="mt-1 text-xs text-[#B8506A]">{errors.month.message}</p>
           )}
         </div>
 
@@ -102,7 +102,7 @@ function BudgetForm({
             ))}
           </select>
           {errors.category_id && (
-            <p className="mt-1 text-xs text-red-600">{errors.category_id.message}</p>
+            <p className="mt-1 text-xs text-[#B8506A]">{errors.category_id.message}</p>
           )}
         </div>
 
@@ -110,7 +110,7 @@ function BudgetForm({
           <label className="label">Batas (Rp)</label>
           <MoneyInput className="input" {...register('amount_limit')} />
           {errors.amount_limit && (
-            <p className="mt-1 text-xs text-red-600">{errors.amount_limit.message}</p>
+            <p className="mt-1 text-xs text-[#B8506A]">{errors.amount_limit.message}</p>
           )}
         </div>
       </div>
@@ -119,7 +119,7 @@ function BudgetForm({
         <button
           type="submit"
           disabled={busy}
-          className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+          className="rounded-xl bg-[#3D7A68] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2F6152] disabled:opacity-60"
         >
           {busy ? 'Menyimpan…' : editing ? 'Simpan Perubahan' : 'Simpan Anggaran'}
         </button>
@@ -176,10 +176,10 @@ export function BudgetManager({
     <div className="space-y-6">
       {banner && (
         <div
-          className={`rounded-lg border px-3 py-2 text-sm ${
+          className={`rounded-xl border px-3 py-2 text-sm ${
             banner.tone === 'ok'
-              ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-              : 'border-red-200 bg-red-50 text-red-700'
+              ? 'border-[#C9DED6] bg-[#E3EFEA] text-[#275245]'
+              : 'border-[#F0C6D0] bg-[#FCEBEF] text-[#9E475D]'
           }`}
         >
           {banner.text}
@@ -198,14 +198,14 @@ export function BudgetManager({
               setShowForm((v) => !v);
               setFormKey((k) => k + 1);
             }}
-            className="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-sm font-semibold text-white hover:bg-indigo-700"
+            className="rounded-xl bg-[#3D7A68] px-3.5 py-1.5 text-sm font-semibold text-white transition hover:bg-[#2F6152]"
           >
             {showForm ? 'Tutup' : '+ Anggaran'}
           </button>
         </div>
 
         {showForm && (
-          <div className="mb-5 rounded-lg border border-slate-200 bg-slate-50 p-4">
+          <div className="mb-5 rounded-xl border border-[#E4EBE7] bg-[#F7F9F8] p-4">
             <BudgetForm
               key={formKey}
               month={month}
@@ -221,7 +221,7 @@ export function BudgetManager({
         )}
 
         {budgets.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">
+          <p className="rounded-xl border border-dashed border-[#D4DFD9] bg-[#F7F9F8] px-4 py-8 text-center text-sm text-[#64746E]">
             Belum ada anggaran untuk bulan ini. Buat anggaran total dan/atau per kategori
             agar Smart Spending Alert aktif.
           </p>
@@ -241,17 +241,17 @@ export function BudgetManager({
                       <span
                         className={`font-semibold ${
                           pct >= 100
-                            ? 'text-red-600'
+                            ? 'text-[#B8506A]'
                             : pct >= 80
-                              ? 'text-orange-600'
-                              : 'text-slate-600'
+                              ? 'text-[#9E475D]'
+                              : 'text-[#3D7A68]'
                         }`}
                       >
                         ({Math.round(pct)}%)
                       </span>
                     </span>
                   </div>
-                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#F1F5F3]">
                     <div
                       className={`h-full rounded-full ${progressColor(pct)}`}
                       style={{ width: `${Math.min(100, pct)}%` }}
@@ -264,13 +264,13 @@ export function BudgetManager({
                         setShowForm(true);
                         setFormKey((k) => k + 1);
                       }}
-                      className="text-xs font-medium text-indigo-600 hover:underline"
+                      className="text-xs font-medium text-[#3D7A68] hover:text-[#2F6152] hover:underline"
                     >
                       Ubah
                     </button>
                     <button
                       onClick={() => handleDelete(b.id)}
-                      className="text-xs font-medium text-red-600 hover:underline"
+                      className="text-xs font-medium text-[#B8506A] hover:text-[#9E475D] hover:underline"
                     >
                       Hapus
                     </button>
@@ -289,7 +289,7 @@ export function BudgetManager({
           {unread > 0 && (
             <button
               onClick={markAllRead}
-              className="text-xs font-medium text-indigo-600 hover:underline"
+              className="text-xs font-medium text-[#3D7A68] hover:text-[#2F6152] hover:underline"
             >
               Tandai semua sudah dibaca
             </button>
@@ -305,10 +305,10 @@ export function BudgetManager({
             {notifications.map((n) => (
               <li
                 key={n.id}
-                className={`flex flex-wrap items-start justify-between gap-2 rounded-lg border px-3 py-2.5 ${
+                className={`flex flex-wrap items-start justify-between gap-2 rounded-xl border px-3 py-2.5 ${
                   n.is_read
-                    ? 'border-slate-100 bg-white'
-                    : 'border-indigo-100 bg-indigo-50/50'
+                    ? 'border-[#E4EBE7] bg-[#FFFFFF]'
+                    : 'border-[#C9DED6] bg-[#E3EFEA]/50'
                 }`}
               >
                 <div className="flex min-w-0 items-start gap-2">
@@ -331,7 +331,7 @@ export function BudgetManager({
                 {!n.is_read && (
                   <button
                     onClick={() => markRead(n.id)}
-                    className="shrink-0 text-xs font-medium text-indigo-600 hover:underline"
+                    className="shrink-0 text-xs font-medium text-[#3D7A68] hover:text-[#2F6152] hover:underline"
                   >
                     Tandai dibaca
                   </button>

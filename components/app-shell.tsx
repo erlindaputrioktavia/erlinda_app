@@ -132,12 +132,12 @@ export function AppShell({
   return (
     <div className="min-h-screen">
       {/* Sidebar desktop */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-slate-200 bg-white md:flex">
-        <div className="flex items-center gap-2.5 border-b border-slate-100 px-5 py-4">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 font-bold text-white">
-            K
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-[#E4EBE7] bg-[#FFFFFF] md:flex">
+        <div className="flex items-center gap-2.5 border-b border-[#E4EBE7] px-5 py-4">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#3D7A68] to-[#529480] font-bold text-white shadow-sm">
+            S
           </span>
-          <span className="text-lg font-bold text-slate-900">KeuanganKu</span>
+          <span className="text-lg font-bold text-slate-900">Spendly</span>
         </div>
         <nav className="flex-1 space-y-1 overflow-y-auto p-3">
           {NAV.map((item) => {
@@ -149,10 +149,10 @@ export function AppShell({
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+                className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
                   active
-                    ? 'bg-indigo-50 text-indigo-700'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                    ? 'bg-[#E3EFEA] text-[#2F6152]'
+                    : 'text-[#64746E] hover:bg-[#F1F5F3]'
                 }`}
               >
                 {item.icon}
@@ -161,12 +161,12 @@ export function AppShell({
             );
           })}
         </nav>
-        <div className="border-t border-slate-100 p-3">
+        <div className="border-t border-[#E4EBE7] p-3">
           <Link
             href="/profil"
-            className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-100"
+            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-[#64746E] hover:bg-[#F1F5F3]"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-100 font-semibold text-indigo-700">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F6DCE2] font-semibold text-[#9E475D]">
               {userName.charAt(0).toUpperCase()}
             </span>
             <span className="min-w-0">
@@ -179,11 +179,11 @@ export function AppShell({
 
       {/* Konten utama */}
       <div className="md:pl-60">
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-slate-200 bg-white/95 px-4 backdrop-blur md:px-8">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-[#E4EBE7] bg-[#FFFFFF] px-4 md:px-8">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMenuOpen((o) => !o)}
-              className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 md:hidden"
+              className="rounded-xl p-2 text-[#64746E] hover:bg-[#F1F5F3] md:hidden"
               aria-label="Buka menu"
             >
               <svg
@@ -210,7 +210,7 @@ export function AppShell({
 
         {/* Menu mobile */}
         {menuOpen && (
-          <nav className="sticky top-14 z-20 space-y-1 border-b border-slate-200 bg-white p-3 shadow-sm md:hidden">
+          <nav className="sticky top-14 z-20 space-y-1 border-b border-[#E4EBE7] bg-[#FFFFFF] p-3 shadow-sm md:hidden">
             {NAV.map((item) => {
               const active =
                 item.href === '/'
@@ -221,10 +221,10 @@ export function AppShell({
                   key={item.href}
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium ${
+                  className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
                     active
-                      ? 'bg-indigo-50 text-indigo-700'
-                      : 'text-slate-600 hover:bg-slate-100'
+                      ? 'bg-[#E3EFEA] text-[#2F6152]'
+                      : 'text-[#64746E] hover:bg-[#F1F5F3]'
                   }`}
                 >
                   {item.icon}

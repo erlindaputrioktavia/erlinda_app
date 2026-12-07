@@ -5,10 +5,10 @@ import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAt
 type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'ghost';
 
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-indigo-600 text-white hover:bg-indigo-700',
-  secondary: 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50',
-  danger: 'bg-red-600 text-white hover:bg-red-700',
-  ghost: 'text-slate-600 hover:bg-slate-100',
+  primary: 'bg-[#3D7A68] text-white hover:bg-[#2F6152]',
+  secondary: 'border border-[#E4EBE7] bg-[#FFFFFF] text-[#2F6152] hover:bg-[#F1F5F3]',
+  danger: 'bg-[#B8506A] text-white hover:bg-[#9E475D]',
+  ghost: 'text-[#64746E] hover:bg-[#F1F5F3]',
 };
 
 export function Button({
@@ -18,7 +18,7 @@ export function Button({
 }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: ButtonVariant }) {
   return (
     <button
-      className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:opacity-60 ${BUTTON_VARIANTS[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold transition disabled:opacity-60 ${BUTTON_VARIANTS[variant]} ${className}`}
       {...props}
     />
   );
@@ -51,15 +51,12 @@ export function CardTitle({ children }: { children: ReactNode }) {
   return <h2 className="mb-3 text-base font-semibold text-slate-900">{children}</h2>;
 }
 
-type BadgeTone = 'slate' | 'green' | 'red' | 'amber' | 'indigo' | 'blue';
+type BadgeTone = 'slate' | 'sage' | 'pink';
 
 const BADGE_TONES: Record<BadgeTone, string> = {
-  slate: 'bg-slate-100 text-slate-700',
-  green: 'bg-emerald-100 text-emerald-700',
-  red: 'bg-red-100 text-red-700',
-  amber: 'bg-amber-100 text-amber-800',
-  indigo: 'bg-indigo-100 text-indigo-700',
-  blue: 'bg-sky-100 text-sky-700',
+  slate: 'bg-[#F1F5F3] text-[#64746E]',
+  sage: 'bg-[#E3EFEA] text-[#275245]',
+  pink: 'bg-[#FCEBEF] text-[#9E475D]',
 };
 
 export function Badge({
@@ -80,7 +77,7 @@ export function Badge({
 
 export function EmptyState({ message }: { message: string }) {
   return (
-    <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">
+    <div className="rounded-2xl border border-dashed border-[#D4DFD9] bg-[#FFFFFF] px-4 py-8 text-center text-sm text-[#64746E]">
       {message}
     </div>
   );
@@ -88,8 +85,8 @@ export function EmptyState({ message }: { message: string }) {
 
 export function Spinner({ label = 'Memuat…' }: { label?: string }) {
   return (
-    <div className="flex items-center justify-center gap-2 py-10 text-sm text-slate-500">
-      <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-300 border-t-indigo-600" />
+    <div className="flex items-center justify-center gap-2 py-10 text-sm text-[#64746E]">
+      <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#E4EBE7] border-t-[#3D7A68]" />
       {label}
     </div>
   );

@@ -7,16 +7,16 @@
 }
 
 body {
-  @apply bg-slate-50 text-slate-800 antialiased;
+  @apply bg-[#F7F9F8] text-slate-800 antialiased;
 }
 
 /* Gaya bersama */
 @layer components {
   .card {
-    @apply rounded-xl border border-slate-200 bg-white p-4 shadow-sm md:p-5;
+    @apply rounded-2xl border border-[#E4EBE7] bg-[#FFFFFF] p-4 shadow-sm md:p-5;
   }
   .input {
-    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500;
+    @apply w-full rounded-xl border border-[#D4DFD9] bg-[#FFFFFF] px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#3D7A68] focus:outline-none focus:ring-2 focus:ring-[#3D7A68]/20;
   }
   .label {
     @apply mb-1 block text-sm font-medium text-slate-700;

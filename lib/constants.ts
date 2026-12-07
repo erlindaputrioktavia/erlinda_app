@@ -35,9 +35,9 @@ export const ALERT_LEVEL_LABEL: Record<string, string> = {
 };
 
 export const HEALTH_LABELS = [
-  { min: 0, max: 39, label: 'Perlu Perhatian', color: 'text-red-600', bg: 'bg-red-500' },
-  { min: 40, max: 69, label: 'Cukup Sehat', color: 'text-amber-600', bg: 'bg-amber-500' },
-  { min: 70, max: 100, label: 'Sehat', color: 'text-emerald-600', bg: 'bg-emerald-500' },
+  { min: 0, max: 39, label: 'Perlu Perhatian', color: 'text-[#B8506A]', bg: 'bg-[#B8506A]' },
+  { min: 40, max: 69, label: 'Cukup Sehat', color: 'text-[#9E475D]', bg: 'bg-[#E598AB]' },
+  { min: 70, max: 100, label: 'Sehat', color: 'text-[#3D7A68]', bg: 'bg-[#3D7A68]' },
 ] as const;
 
 export function healthLabel(score: number) {

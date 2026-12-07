@@ -7,9 +7,9 @@ import { formatDateTime } from '@/lib/format';
 import type { Notification } from '@/lib/types';
 
 const LEVEL_STYLE: Record<string, { dot: string; ring: string }> = {
-  info: { dot: 'bg-sky-500', ring: 'border-sky-200 bg-sky-50' },
-  warning: { dot: 'bg-amber-500', ring: 'border-amber-200 bg-amber-50' },
-  danger: { dot: 'bg-red-500', ring: 'border-red-200 bg-red-50' },
+  info: { dot: 'bg-[#3D7A68]', ring: 'border-[#C9DED6] bg-[#E3EFEA]' },
+  warning: { dot: 'bg-[#E598AB]', ring: 'border-[#F0C6D0] bg-[#FCEBEF]' },
+  danger: { dot: 'bg-[#B8506A]', ring: 'border-[#E598AB] bg-[#F6DCE2]' },
 };
 
 interface ToastItem {
@@ -145,7 +145,7 @@ export function NotificationBell({ userId }: { userId: string }) {
       <div className="relative" ref={wrapRef}>
         <button
           onClick={() => setOpen((o) => !o)}
-          className="relative rounded-lg p-2 text-slate-600 hover:bg-slate-100"
+          className="relative rounded-xl p-2 text-[#64746E] hover:bg-[#F1F5F3]"
           aria-label={`Notifikasi, ${unread} belum dibaca`}
         >
           <svg
@@ -163,20 +163,20 @@ export function NotificationBell({ userId }: { userId: string }) {
             />
           </svg>
           {unread > 0 && (
-            <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[11px] font-bold text-white">
+            <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#B8506A] px-1 text-[11px] font-bold text-white">
               {unread > 99 ? '99+' : unread}
             </span>
           )}
         </button>
 
         {open && (
-          <div className="absolute right-0 z-50 mt-2 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
+          <div className="absolute right-0 z-50 mt-2 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-[#E4EBE7] bg-[#FFFFFF] shadow-xl">
+            <div className="flex items-center justify-between border-b border-[#E4EBE7] px-4 py-3">
               <span className="text-sm font-semibold text-slate-900">Notifikasi</span>
               {unread > 0 && (
                 <button
                   onClick={markAllRead}
-                  className="text-xs font-medium text-indigo-600 hover:underline"
+                  className="text-xs font-medium text-[#3D7A68] hover:text-[#2F6152] hover:underline"
                 >
                   Tandai semua dibaca
                 </button>
@@ -194,7 +194,7 @@ export function NotificationBell({ userId }: { userId: string }) {
                     <button
                       key={n.id}
                       onClick={() => !n.is_read && markRead(n.id)}
-                      className={`flex w-full items-start gap-2 border-b border-slate-50 px-4 py-3 text-left hover:bg-slate-50 ${
+                      className={`flex w-full items-start gap-2 border-b border-[#E4EBE7]/60 px-4 py-3 text-left hover:bg-[#F1F5F3] ${
                         n.is_read ? 'opacity-70' : ''
                       }`}
                     >

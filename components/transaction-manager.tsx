@@ -42,7 +42,7 @@ export function TransactionManager({ type, transactions, sources, categories }: 
             setShowForm((v) => !v);
             setBanner(null);
           }}
-          className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+          className="rounded-xl bg-[#3D7A68] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2F6152]"
         >
           {showForm ? 'Tutup Form' : isIncome ? '+ Tambah Pemasukan' : '+ Tambah Pengeluaran'}
         </button>
@@ -50,10 +50,10 @@ export function TransactionManager({ type, transactions, sources, categories }: 
 
       {banner && (
         <div
-          className={`mb-4 rounded-lg border px-3 py-2 text-sm ${
+          className={`mb-4 rounded-xl border px-3 py-2 text-sm ${
             banner.tone === 'ok'
-              ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-              : 'border-red-200 bg-red-50 text-red-700'
+              ? 'border-[#C9DED6] bg-[#E3EFEA] text-[#275245]'
+              : 'border-[#F0C6D0] bg-[#FCEBEF] text-[#9E475D]'
           }`}
         >
           {banner.text}
@@ -79,7 +79,7 @@ export function TransactionManager({ type, transactions, sources, categories }: 
       )}
 
       {transactions.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-slate-300 bg-white px-4 py-10 text-center text-sm text-slate-500">
+        <div className="rounded-2xl border border-dashed border-[#D4DFD9] bg-[#FFFFFF] px-4 py-10 text-center text-sm text-[#64746E]">
           Belum ada {isIncome ? 'pemasukan' : 'pengeluaran'} pada filter ini.
         </div>
       ) : (
@@ -97,8 +97,8 @@ export function TransactionManager({ type, transactions, sources, categories }: 
                   <span
                     className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
                       isIncome
-                        ? 'bg-emerald-50 text-emerald-700'
-                        : 'bg-red-50 text-red-700'
+                        ? 'bg-[#E3EFEA] text-[#275245]'
+                        : 'bg-[#FCEBEF] text-[#9E475D]'
                     }`}
                   >
                     {t.sources?.name ?? '-'}
@@ -113,7 +113,7 @@ export function TransactionManager({ type, transactions, sources, categories }: 
               <div className="flex items-center gap-3">
                 <span
                   className={`text-sm font-semibold tabular-nums ${
-                    isIncome ? 'text-emerald-600' : 'text-red-600'
+                    isIncome ? 'text-[#3D7A68]' : 'text-[#B8506A]'
                   }`}
                 >
                   {isIncome ? '+' : '−'}
@@ -125,13 +125,13 @@ export function TransactionManager({ type, transactions, sources, categories }: 
                       setEditing(t);
                       setBanner(null);
                     }}
-                    className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-indigo-600 hover:bg-indigo-50"
+                    className="rounded-xl px-2.5 py-1.5 text-xs font-medium text-[#3D7A68] hover:bg-[#E3EFEA]"
                   >
                     Ubah
                   </button>
                   <button
                     onClick={() => handleDelete(t.id)}
-                    className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50"
+                    className="rounded-xl px-2.5 py-1.5 text-xs font-medium text-[#B8506A] hover:bg-[#FCEBEF]"
                   >
                     Hapus
                   </button>
